@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 210mm; height: 297mm;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+
+    /* ── Page layout ── */
+    .page {
+      width: 210mm; height: 297mm;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12mm;
+      padding: 20mm 15mm;
+    }
+
+    .row {
+      display: flex; align-items: center;
+      gap: 8mm;
+    }
+
+    .label {
+      font-size: 8pt; color: #94a3b8;
+      font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+
+    /* ── Card shell ── */
+    .card-wrap {
+      width: 85mm; height: 54mm;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* crop corners */
+    .card-wrap::before { content:''; position:absolute; top:-2mm;  left:-2mm;  width:1.5mm; height:.2mm; background:#bbb; }
+    .card-wrap::after  { content:''; position:absolute; top:-2mm;  left:-2mm;  width:.2mm;  height:1.5mm; background:#bbb; }
+    .card-wrap .cr     { position:absolute; bottom:-2mm; right:-2mm; }
+    .card-wrap .cr::before { content:''; position:absolute; width:1.5mm; height:.2mm; background:#bbb; right:0; }
+    .card-wrap .cr::after  { content:''; position:absolute; width:.2mm;  height:1.5mm; background:#bbb; right:0; }
+
+    /* ══ RECTO ══ */
+    .front {
+      width: 85mm; height: 54mm;
+      background-color: #0a0f1e !important;
+      background-image: linear-gradient(145deg, #0a0f1e 0%, #152044 100%) !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      padding: 4.5mm 5mm;
+      display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+      font-family: 'Inter', sans-serif;
+    }
+    .front::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 1.2mm;
+      background: linear-gradient(90deg, #d4a853, #eac97f, #d4a853) !important;
+      -webkit-print-color-adjust: exact;
+    }
+    .deco {
+      position: absolute; right: -9mm; top: -9mm;
+      width: 28mm; height: 28mm; border-radius: 50%;
+      background: rgba(212,168,83,0.07);
+      border: .4mm solid rgba(212,168,83,0.14);
+    }
+    .front-logos { display:flex; align-items:center; justify-content:space-between; }
+    .logo-mj {
+      width: 10.5mm; height: 10.5mm; background: white;
+      border-radius: 1.5mm; padding: .6mm;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 1px 4px rgba(0,0,0,.4);
+    }
+    .logo-mj img { width:100%; height:100%; object-fit:contain; }
+    .logo-perso img { width:9mm; height:9mm; object-fit:contain; filter:brightness(0) invert(1); opacity:.8; }
+    .front-main { flex:1; display:flex; flex-direction:column; justify-content:center; padding:1mm 0 1.5mm; }
+    .name-ar { font-family:'Cairo',sans-serif; font-weight:900; font-size:15pt; color:#fff; direction:rtl; line-height:1; }
+    .name-fr { font-size:6pt; font-weight:700; color:#eac97f; letter-spacing:.9px; text-transform:uppercase; margin-top:1mm; }
+    .gold-bar { width:16mm; height:.5mm; background:#d4a853; margin:2.5mm 0; }
+    .title-line { font-size:6.5pt; font-weight:500; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:1.5mm; }
+    .title-ar { font-family:'Cairo',sans-serif; font-weight:600; direction:rtl; }
+    .sep { color:#d4a853; font-size:7pt; }
+    .court { font-size:5pt; color:rgba(255,255,255,.4); margin-top:1.5mm; line-height:1.35; }
+
+    /* ══ VERSO ══ */
+    .back {
+      width: 85mm; height: 54mm;
+      background: white; border: .25mm solid #e5e7eb;
+      padding: 3.5mm 5mm;
+      display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+    .back::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:1.2mm;
+      background:linear-gradient(90deg,#d4a853,#eac97f,#d4a853) !important;
+      -webkit-print-color-adjust: exact;
+    }
+    .back-header {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-top:2mm; padding-bottom:2mm;
+      border-bottom:.2mm solid #f0f0f0; margin-bottom:2mm;
+    }
+    .back-name  { font-weight:900; font-size:7pt; color:#0a0f1e; }
+    .back-title { font-size:5.5pt; color:#d4a853; font-weight:700; margin-top:.5mm; }
+    .back-logo  { width:8.5mm; height:8.5mm; object-fit:contain; }
+
+    .citem { display:flex; align-items:flex-start; gap:2mm; margin-bottom:1.6mm; }
+    .cicon { width:4mm; height:4mm; background:#0a0f1e; border-radius:.8mm; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:.2mm; }
+    .cicon svg { width:2.4mm; height:2.4mm; fill:white; }
+    .ctext { font-size:5pt; color:#1f2937; line-height:1.4; text-align:right; }
+    .ctext b   { display:block; font-size:7pt; color:#0a0f1e; font-weight:900; }
+    .ctext .num { direction:ltr; display:inline-block; }
+
+    .services { display:flex; flex-wrap:wrap; gap:1mm; flex-direction:row-reverse; margin-top:auto; padding-top:1.5mm; border-top:.2mm solid #f3f4f6; }
+    .tag { background:#f3f4f6; color:#0a0f1e; font-size:4.5pt; font-weight:600; padding:.5mm 1.5mm; border-radius:1mm; white-space:nowrap; }
+
+    /* ── Separator ── */
+    .divider {
+      width: 178mm;
+      border: none;
+      border-top: .3mm dashed #cbd5e1;
+    }
+
+    /* ── Footer note ── */
+    .note {
+      position: absolute;
+      bottom: 12mm;
+      font-size: 7pt;
+      color: #94a3b8;
+      text-align: center;
+      width: 100%;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- RECTO row -->
+  <div class="row">
+    <span class="label">Recto</span>
+    <div class="card-wrap">
+      <div class="cr"></div>
+      <div class="front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt=""></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt=""></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- VERSO row -->
+  <div class="row">
+    <span class="label">Verso</span>
+    <div class="card-wrap">
+      <div class="cr"></div>
+      <div class="back">
+        <div class="back-header">
+          <div>
+            <div class="back-name">امبارك الشهيبة</div>
+            <div class="back-title">مفوض قضائي معتمد</div>
+          </div>
+          <img class="back-logo" src="../public/logo-ministere-justice.png" alt="">
+        </div>
+
+        <div class="citem">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+          <div class="ctext">
+            <b><span class="num">0666 08 14 01</span></b>
+            الاثنين – السبت &nbsp;|&nbsp; <span class="num">9:00 – 18:00</span>
+          </div>
+        </div>
+
+        <div class="citem">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div>
+          <div class="ctext">
+            زاوية زنقة البحيرة وشارع الشهداء<br>
+            الطابق الثالث، الشقة 9 · وادي زم
+          </div>
+        </div>
+
+        <div class="services">
+          <span class="tag">التبليغ القضائي</span>
+          <span class="tag">تنفيذ الأحكام</span>
+          <span class="tag">التحصيل</span>
+          <span class="tag">المعاينات</span>
+          <span class="tag">استشارة قانونية</span>
+          <span class="tag">إنذار رسمي</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">امبارك الشهيبة — مفوض قضائي · Commissaire Judiciaire · Oued Zem</p>
+</div>
+</body>
+</html>

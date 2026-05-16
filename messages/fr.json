@@ -1,0 +1,309 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "contact": "Contact",
+    "callNow": "Appeler"
+  },
+  "hero": {
+    "badge": "Commissaire Judiciaire Agréé",
+    "title": "ECH-CHEHIBA M'BAREK",
+    "subtitle": "Commissaire Judiciaire",
+    "court": "Tribunal de Première Instance d'Oued Zem",
+    "description": "Services juridiques professionnels et fiables en matière de signification judiciaire, exécution des jugements, constats et recouvrement à Oued Zem, Khouribga et environs",
+    "callBtn": "Appeler maintenant",
+    "whatsappBtn": "WhatsApp",
+    "mapBtn": "Itinéraire",
+    "available": "Disponible 6j/7",
+    "certified": "Agréé officiellement",
+    "experience": "Large expérience",
+    "fast": "Intervention rapide"
+  },
+  "about": {
+    "badge": "À propos",
+    "title": "Un commissaire judiciaire à votre service",
+    "description": "ECH-CHEHIBA M'BAREK, commissaire judiciaire agréé auprès du Tribunal de Première Instance d'Oued Zem, offre des services juridiques complets et professionnels en matière de signification judiciaire, d'exécution des jugements, de constats et de recouvrement.",
+    "mission": "Notre mission",
+    "missionText": "Fournir des services judiciaires de haute qualité avec la rapidité et la précision requises, tout en garantissant les droits de toutes les parties et en respectant le cadre juridique marocain.",
+    "values": "Nos valeurs",
+    "value1": "Honnêteté et intégrité",
+    "value2": "Rapidité d'exécution",
+    "value3": "Professionnalisme total",
+    "value4": "Confidentialité absolue",
+    "learnMore": "En savoir plus",
+    "role": "Rôle du Commissaire Judiciaire",
+    "roleText": "Le commissaire judiciaire joue un rôle essentiel dans le système judiciaire marocain, assurant la signification officielle des actes judiciaires, l'exécution des décisions de justice, les constats légaux et les opérations de recouvrement."
+  },
+  "services": {
+    "badge": "Nos services",
+    "title": "Services judiciaires complets",
+    "description": "Nous offrons un large éventail de services judiciaires professionnels à Oued Zem, Khouribga et dans la région",
+    "learnMore": "En savoir plus",
+    "items": [
+      {
+        "id": "signification",
+        "title": "Signification des actes",
+        "description": "Signification officielle et certifiée de tous types de documents et notifications judiciaires conformément aux procédures légales en vigueur",
+        "icon": "FileText"
+      },
+      {
+        "id": "execution",
+        "title": "Exécution des jugements",
+        "description": "Exécution des décisions de justice et jugements de toutes natures de manière légale, organisée et rapide",
+        "icon": "Gavel"
+      },
+      {
+        "id": "recouvrement",
+        "title": "Recouvrement",
+        "description": "Suivi et recouvrement des dettes et créances par les voies légales reconnues avec garantie des droits des créanciers",
+        "icon": "Banknote"
+      },
+      {
+        "id": "consultation",
+        "title": "Consultation juridique",
+        "description": "Conseil juridique précis et objectif en matière de signification, exécution et constat pour vous aider à prendre la bonne décision",
+        "icon": "MessageSquare"
+      },
+      {
+        "id": "miseendemeure",
+        "title": "Mise en demeure officielle",
+        "description": "Rédaction et envoi de mises en demeure et notifications officielles aux débiteurs ou autres parties selon les conditions légales en vigueur",
+        "icon": "Bell"
+      },
+      {
+        "id": "constats",
+        "title": "Constats",
+        "description": "Réalisation de constats légaux précis et rédaction de procès-verbaux documentés à des fins judiciaires, commerciales et immobilières",
+        "icon": "Search"
+      },
+      {
+        "id": "avis",
+        "title": "Avis juridique",
+        "description": "Émission d'avis juridiques écrits et certifiés sur votre situation légale et les perspectives de succès dans les procédures judiciaires",
+        "icon": "ClipboardList"
+      },
+      {
+        "id": "mediation",
+        "title": "Médiation et conciliation",
+        "description": "Accompagnement des parties vers un règlement amiable et rapide hors tribunal, économisant temps et frais tout en préservant les relations commerciales",
+        "icon": "Handshake"
+      },
+      {
+        "id": "civiles",
+        "title": "Procédures civiles",
+        "description": "Accompagnement et gestion de toutes les procédures civiles devant les tribunaux avec efficacité et professionnalisme",
+        "icon": "Scale"
+      },
+      {
+        "id": "commerciales",
+        "title": "Procédures commerciales",
+        "description": "Spécialisation dans les affaires commerciales et litiges économiques avec application des dispositions du droit commercial marocain",
+        "icon": "Briefcase"
+      }
+    ]
+  },
+  "offres": {
+    "badge": "Nos offres commerciales",
+    "title": "Services de conseil et d'accompagnement",
+    "description": "En complément des services judiciaires exécutoires, nous proposons une gamme d'offres de conseil et de bureau pour vous accompagner à toutes les étapes de votre dossier juridique",
+    "cta": "Prendre rendez-vous",
+    "items": [
+      {
+        "id": "consult",
+        "title": "Consultation en cabinet",
+        "subtitle": "Sur rendez-vous ou sans",
+        "description": "Entretien direct avec le commissaire judiciaire pour évaluer votre situation légale, étudier votre dossier et déterminer les procédures les plus efficaces",
+        "features": [
+          "Étude complète du dossier",
+          "Évaluation des chances de succès",
+          "Explication de la procédure adaptée",
+          "Estimation des coûts"
+        ],
+        "icon": "UserCheck",
+        "highlight": false
+      },
+      {
+        "id": "avis-offre",
+        "title": "Avis juridique écrit",
+        "subtitle": "Document officiel certifié",
+        "description": "Rédaction d'un avis juridique écrit et détaillé sur votre affaire, opposable devant les juridictions et les autorités administratives",
+        "features": [
+          "Analyse juridique approfondie",
+          "Références légales précises",
+          "Document officiel tamponné",
+          "Valeur juridique opposable"
+        ],
+        "icon": "FileCheck",
+        "highlight": true
+      },
+      {
+        "id": "demeure-offre",
+        "title": "Mise en demeure",
+        "subtitle": "Première étape avant procès",
+        "description": "Envoi d'une mise en demeure officielle au débiteur ou à la partie fautive, outil juridique éprouvé pour régler les litiges sans recours au tribunal",
+        "features": [
+          "Rédaction juridique précise",
+          "Signification officielle documentée",
+          "Procès-verbal de mise en demeure",
+          "Suivi post-notification"
+        ],
+        "icon": "AlertCircle",
+        "highlight": false
+      },
+      {
+        "id": "mediation-offre",
+        "title": "Accompagnement médiation",
+        "subtitle": "Règlement amiable rapide",
+        "description": "Accompagnement de négociation entre les parties pour parvenir à un accord satisfaisant dans les meilleurs délais, en garantissant les droits de notre client",
+        "features": [
+          "Représentation juridique en négociation",
+          "Rédaction de l'accord amiable",
+          "Formalisation officielle de l'accord",
+          "Gain de temps et d'argent"
+        ],
+        "icon": "Users",
+        "highlight": false
+      }
+    ]
+  },
+  "whyUs": {
+    "badge": "Pourquoi nous choisir",
+    "title": "Votre confiance est notre engagement",
+    "description": "Nous nous engageons à vous fournir les meilleurs services judiciaires avec le professionnalisme, la rapidité et la transparence que vous méritez",
+    "items": [
+      {
+        "title": "Agrément officiel",
+        "description": "Commissaire judiciaire officiellement agréé auprès du Tribunal de Première Instance d'Oued Zem"
+      },
+      {
+        "title": "Rapidité d'exécution",
+        "description": "Nous garantissons l'exécution de toutes les procédures dans les meilleurs délais tout en maintenant la qualité"
+      },
+      {
+        "title": "Large expérience",
+        "description": "Des années d'expérience dans le domaine judiciaire et une connaissance juridique approfondie accumulée"
+      },
+      {
+        "title": "Confidentialité totale",
+        "description": "Nous respectons les plus hauts standards de confidentialité et d'intégrité dans le traitement de tous les dossiers"
+      },
+      {
+        "title": "Large couverture",
+        "description": "Nous servons Oued Zem, Khouribga et toutes les régions environnantes"
+      },
+      {
+        "title": "Toujours disponible",
+        "description": "Nous sommes à votre service 6 jours sur 7 pour répondre à toutes vos questions"
+      }
+    ]
+  },
+  "stats": {
+    "cases": "Dossiers traités",
+    "years": "Années d'expérience",
+    "clients": "Clients satisfaits",
+    "courts": "Tribunaux agréés"
+  },
+  "faq": {
+    "badge": "FAQ",
+    "title": "Réponses à vos questions",
+    "description": "Retrouvez les réponses aux questions les plus fréquentes sur les services du commissaire judiciaire",
+    "items": [
+      {
+        "q": "Qu'est-ce qu'un commissaire judiciaire ?",
+        "a": "Le commissaire judiciaire est un professionnel juridique officiellement agréé par le Ministère de la Justice marocain, chargé de la signification judiciaire, de l'exécution des jugements, des constats et des opérations de recouvrement."
+      },
+      {
+        "q": "Quelles sont les zones d'intervention ?",
+        "a": "Nous couvrons la ville d'Oued Zem, Khouribga et toutes les zones relevant du Tribunal de Première Instance d'Oued Zem, avec possibilité d'intervention dans les régions voisines."
+      },
+      {
+        "q": "Comment obtenir un service de signification ?",
+        "a": "Contactez-nous par téléphone, WhatsApp ou en visitant notre bureau à Oued Zem. Nous vous guiderons à travers toutes les étapes de la procédure légale."
+      },
+      {
+        "q": "Quel est le délai d'exécution des procédures ?",
+        "a": "Les délais varient selon le type de procédure. Les significations sont effectuées en 24 à 48 heures, tandis que l'exécution des jugements dépend de la nature du dossier et des parties concernées."
+      },
+      {
+        "q": "Peut-on faire appel à vos services à distance ?",
+        "a": "Oui, nous acceptons les documents et demandes par email et WhatsApp, et nous communiquons avec vous pour compléter les procédures nécessaires."
+      },
+      {
+        "q": "Quel est le coût des services ?",
+        "a": "Les tarifs sont fixés conformément à la législation marocaine. Pour un devis précis, veuillez nous contacter directement selon le type de service requis."
+      }
+    ]
+  },
+  "testimonials": {
+    "badge": "Témoignages",
+    "title": "La confiance de nos clients nous engage",
+    "items": [
+      {
+        "name": "Ahmed Benali",
+        "role": "Chef d'entreprise, Oued Zem",
+        "text": "Service très professionnel et rapide. Un jugement que j'attendais depuis longtemps a été exécuté en un temps record."
+      },
+      {
+        "name": "Fatima El Marini",
+        "role": "Avocate, Khouribga",
+        "text": "Je travaille régulièrement avec M. Ech-Chehiba pour la signification de mes clients. Précis, intègre et très professionnel."
+      },
+      {
+        "name": "Youssef El Idrissi",
+        "role": "Commerçant, Oued Zem",
+        "text": "Il m'a aidé à recouvrer une dette en suspens depuis des années. Son expertise juridique a rendu la chose possible."
+      }
+    ]
+  },
+  "contact": {
+    "badge": "Contact",
+    "title": "Contactez-nous",
+    "description": "Nous sommes à votre service. Contactez-nous pour toute question ou pour prendre rendez-vous",
+    "name": "Nom complet",
+    "email": "Adresse email",
+    "phone": "Numéro de téléphone",
+    "subject": "Sujet",
+    "message": "Votre message",
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours...",
+    "success": "Votre message a été envoyé avec succès. Nous vous contacterons bientôt.",
+    "error": "Une erreur s'est produite lors de l'envoi. Veuillez réessayer.",
+    "address": "Adresse",
+    "addressValue": "Angle Ruelle El Buhayra et Avenue des Martyrs, 3ème étage, Appartement 9, Oued Zem",
+    "phoneLabel": "Téléphone",
+    "hours": "Horaires",
+    "hoursValue": "Lundi - Samedi : 9h00 - 18h00",
+    "court": "Tribunal",
+    "courtValue": "Tribunal de Première Instance d'Oued Zem"
+  },
+  "footer": {
+    "description": "Commissaire judiciaire agréé à votre service à Oued Zem et Khouribga. Nous garantissons des services judiciaires professionnels, rapides et fiables.",
+    "links": "Liens rapides",
+    "services": "Nos services",
+    "legal": "Légal",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions générales",
+    "rights": "Tous droits réservés",
+    "ministry": "Ministère de la Justice du Maroc",
+    "bar": "Ordre des Avocats"
+  },
+  "meta": {
+    "home": {
+      "title": "ECH-CHEHIBA M'BAREK - Commissaire Judiciaire Oued Zem | Khouribga",
+      "description": "Commissaire judiciaire agréé à Oued Zem et Khouribga. Signification judiciaire, exécution des jugements, constats et recouvrement. Tél: 0666081401"
+    },
+    "about": {
+      "title": "À propos | ECH-CHEHIBA M'BAREK - Commissaire Judiciaire",
+      "description": "Découvrez ECH-CHEHIBA M'BAREK, commissaire judiciaire agréé auprès du Tribunal de Première Instance d'Oued Zem. Large expérience en procédures judiciaires."
+    },
+    "services": {
+      "title": "Services | Signification, Exécution, Constats - Oued Zem",
+      "description": "Services judiciaires complets : signification des actes, exécution des jugements, constats, recouvrement, procédures civiles et commerciales à Oued Zem."
+    },
+    "contact": {
+      "title": "Contact | Commissaire Judiciaire Oued Zem - 0666081401",
+      "description": "Contactez le commissaire judiciaire d'Oued Zem. Tél: 0666081401. Angle Ruelle El Buhayra et Avenue des Martyrs, 3ème étage, Appt 9, Oued Zem."
+    }
+  }
+}

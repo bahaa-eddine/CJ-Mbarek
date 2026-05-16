@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Carte de Visite — ECH-CHEHIBA M'BAREK</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0a0f1e;
+      --navy-800:  #152044;
+      --gold:      #d4a853;
+      --gold-lt:   #eac97f;
+      --card-w:    85mm;
+      --card-h:    54mm;
+      --gap:       5mm;
+      --margin-x:  17.5mm;
+      --margin-y:  33mm;
+    }
+
+    /* ─── Screen wrapper ─── */
+    body {
+      background: #c8ccd4;
+      font-family: 'Inter', sans-serif;
+      padding: 24px 0;
+    }
+
+    .screen-label {
+      text-align: center;
+      font-size: 12px;
+      color: #444;
+      margin: 0 auto 10px;
+      max-width: 210mm;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+
+    /* ─── A4 Page ─── */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: white;
+      margin: 0 auto 32px;
+      position: relative;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+    }
+
+    /* ─── Card grid  2 col × 4 row ─── */
+    .grid {
+      position: absolute;
+      top: var(--margin-y);
+      left: var(--margin-x);
+      display: grid;
+      grid-template-columns: var(--card-w) var(--card-w);
+      grid-template-rows: repeat(4, var(--card-h));
+      gap: var(--gap);
+    }
+
+    /* ─── Crop marks ─── */
+    .card-wrap {
+      position: relative;
+      width: var(--card-w);
+      height: var(--card-h);
+    }
+
+    .card-wrap::before,
+    .card-wrap::after,
+    .card-wrap > .card::before,
+    .card-wrap > .card::after {
+      content: '';
+      position: absolute;
+      background: #aaa;
+    }
+
+    /* corner marks – only outer corners visible */
+    .card-wrap::before  { top:-2mm; left:-2mm;  width:1.5mm; height:0.2mm; }
+    .card-wrap::after   { top:-2mm; left:-2mm;  width:0.2mm; height:1.5mm; }
+    .card-wrap > .card::before { bottom:-2mm; right:-2mm; width:1.5mm; height:0.2mm; }
+    .card-wrap > .card::after  { bottom:-2mm; right:-2mm; width:0.2mm; height:1.5mm; }
+
+    /* ══════════════════════════════
+       RECTO — front card
+    ══════════════════════════════ */
+    .front {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-800) 100%);
+      padding: 4.5mm 5mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* gold bottom line */
+    .front::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1.2mm;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+    }
+
+    /* decorative circle top-right */
+    .deco {
+      position: absolute;
+      right: -9mm; top: -9mm;
+      width: 28mm; height: 28mm;
+      border-radius: 50%;
+      background: rgba(212,168,83,0.07);
+      border: 0.4mm solid rgba(212,168,83,0.14);
+      pointer-events: none;
+    }
+
+    /* logos row */
+    .front-logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-mj {
+      width: 10.5mm; height: 10.5mm;
+      background: white;
+      border-radius: 1.5mm;
+      padding: 0.6mm;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .logo-mj img { width: 100%; height: 100%; object-fit: contain; }
+
+    .logo-perso img {
+      width: 9mm; height: 9mm;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.8;
+    }
+
+    /* main content */
+    .front-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1mm 0 1.5mm;
+    }
+
+    .name-ar {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 15pt;
+      color: white;
+      direction: rtl;
+      line-height: 1;
+    }
+
+    .name-fr {
+      font-size: 6pt;
+      font-weight: 700;
+      color: var(--gold-lt);
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-top: 1mm;
+    }
+
+    .gold-bar {
+      width: 16mm; height: 0.5mm;
+      background: var(--gold);
+      margin: 2.5mm 0;
+    }
+
+    .title-line {
+      font-size: 6.5pt;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .title-ar {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      direction: rtl;
+    }
+
+    .sep { color: var(--gold); font-size: 7pt; }
+
+    .court {
+      font-size: 5pt;
+      color: rgba(255,255,255,0.4);
+      margin-top: 1.5mm;
+      line-height: 1.35;
+    }
+
+    /* ══════════════════════════════
+       VERSO — back card
+    ══════════════════════════════ */
+    .back {
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 3.5mm 5mm 3.5mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border: 0.25mm solid #e5e7eb;
+    }
+
+    /* gold top line */
+    .back::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1.2mm;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+    }
+
+    /* header strip */
+    .back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2mm;
+      padding-bottom: 2mm;
+      border-bottom: 0.2mm solid #f0f0f0;
+      margin-bottom: 2.5mm;
+    }
+
+    .back-name { font-weight: 700; font-size: 6.5pt; color: var(--navy); letter-spacing: 0.2px; }
+    .back-title { font-size: 5.5pt; color: var(--gold); font-weight: 600; margin-top: 0.5mm; }
+
+    .back-logo-mj { width: 8.5mm; height: 8.5mm; object-fit: contain; }
+
+    /* contact rows */
+    .citem {
+      display: flex;
+      align-items: flex-start;
+      gap: 2mm;
+      margin-bottom: 1.8mm;
+    }
+
+    .cicon {
+      width: 4mm; height: 4mm;
+      background: var(--navy);
+      border-radius: 0.8mm;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.2mm;
+    }
+    .cicon svg { width: 2.4mm; height: 2.4mm; fill: white; }
+
+    .ctext { font-size: 5.5pt; color: #374151; line-height: 1.4; }
+    .ctext b  { display: block; font-size: 7pt; color: var(--navy); font-weight: 700; direction: ltr; }
+    .ctext .ar { direction: rtl; font-family: 'Cairo', sans-serif; font-size: 5pt; color: #6b7280; }
+
+    /* services tags */
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1mm;
+      margin-top: auto;
+      padding-top: 2mm;
+      border-top: 0.2mm solid #f3f4f6;
+    }
+
+    .tag {
+      background: #f3f4f6;
+      color: var(--navy);
+      font-size: 4.5pt;
+      font-weight: 500;
+      padding: 0.6mm 1.8mm;
+      border-radius: 1mm;
+      white-space: nowrap;
+    }
+
+    /* ─── Print rules ─── */
+    @media print {
+      body { background: white; padding: 0; }
+      .screen-label { display: none; }
+      .page { margin: 0; box-shadow: none; }
+      .page + .page { page-break-before: always; }
+      @page { size: A4 portrait; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     PAGE 1  ·  RECTO  ·  Faces des cartes
+════════════════════════════════════════════ -->
+<p class="screen-label">PAGE 1 — RECTO &nbsp;·&nbsp; Imprimez recto-verso (retourner sur le bord long)</p>
+
+<div class="page">
+  <div class="grid">
+
+    <!--  Col 1  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Col 2  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Row 2 Col 1  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Row 2 Col 2  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Row 3 Col 1  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Row 3 Col 2  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Row 4 Col 1  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Row 4 Col 2  -->
+    <div class="card-wrap">
+      <div class="card front">
+        <div class="deco"></div>
+        <div class="front-logos">
+          <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt="Ministère de la Justice"></div>
+          <div class="logo-perso"><img src="../public/logo.png" alt="Logo"></div>
+        </div>
+        <div class="front-main">
+          <div class="name-ar">امبارك الشهيبة</div>
+          <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+          <div class="gold-bar"></div>
+          <div class="title-line">
+            <span class="title-ar">مفوض قضائي</span>
+            <span class="sep">·</span>
+            <span>Commissaire Judiciaire</span>
+          </div>
+          <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</div><!-- /page 1 -->
+
+
+<!-- ════════════════════════════════════════════
+     PAGE 2  ·  VERSO  ·  Dos des cartes
+     Colonnes INVERSÉES pour alignement recto-verso
+     (retournement sur le bord long)
+════════════════════════════════════════════ -->
+<p class="screen-label">PAGE 2 — VERSO &nbsp;·&nbsp; Colonnes inversées pour alignement parfait</p>
+
+<div class="page">
+  <div class="grid">
+
+    <!--
+      Pour que les dos correspondent aux faces après retournement
+      sur le bord long (Long-edge flip), les 2 colonnes sont permutées :
+      Col 1 ici = Col 2 au recto, Col 2 ici = Col 1 au recto
+    -->
+
+    <!-- Row 1 Col 2 back (→ aligns with recto Col 1) -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div>
+            <div class="back-name">ECH-CHEHIBA M'BAREK</div>
+            <div class="back-title">Commissaire Judiciaire · مفوض قضائي</div>
+          </div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="Ministère de la Justice">
+        </div>
+
+        <div class="citem">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </div>
+          <div class="ctext">
+            <b>0666 08 14 01</b>
+            <span class="ar">متوفر الاثنين – السبت · 9h – 18h</span>
+          </div>
+        </div>
+
+        <div class="citem">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg>
+          </div>
+          <div class="ctext">
+            Angle Ruelle El Buhayra & Av. des Martyrs<br>
+            3ème étage, Appt 9 · Oued Zem
+          </div>
+        </div>
+
+        <div class="citem">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg>
+          </div>
+          <div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div>
+        </div>
+
+        <div class="services">
+          <span class="tag">Signification</span>
+          <span class="tag">Exécution</span>
+          <span class="tag">Constats</span>
+          <span class="tag">Recouvrement</span>
+          <span class="tag">Consultation</span>
+          <span class="tag">Mise en demeure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 1 Col 1 back (→ aligns with recto Col 2) -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div>
+            <div class="back-name">ECH-CHEHIBA M'BAREK</div>
+            <div class="back-title">Commissaire Judiciaire · مفوض قضائي</div>
+          </div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="Ministère de la Justice">
+        </div>
+        <div class="citem">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+          <div class="ctext"><b>0666 08 14 01</b><span class="ar">متوفر الاثنين – السبت · 9h – 18h</span></div>
+        </div>
+        <div class="citem">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div>
+          <div class="ctext">Angle Ruelle El Buhayra & Av. des Martyrs<br>3ème étage, Appt 9 · Oued Zem</div>
+        </div>
+        <div class="citem">
+          <div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg></div>
+          <div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div>
+        </div>
+        <div class="services">
+          <span class="tag">Signification</span><span class="tag">Exécution</span>
+          <span class="tag">Constats</span><span class="tag">Recouvrement</span>
+          <span class="tag">Consultation</span><span class="tag">Mise en demeure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 — repeated × 3 (rows 2, 3, 4) -->
+    <!-- Row 2 Col 2-back -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div><div class="back-name">ECH-CHEHIBA M'BAREK</div><div class="back-title">Commissaire Judiciaire · مفوض قضائي</div></div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="">
+        </div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div class="ctext"><b>0666 08 14 01</b><span class="ar">متوفر الاثنين – السبت · 9h – 18h</span></div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div><div class="ctext">Angle Ruelle El Buhayra & Av. des Martyrs<br>3ème étage, Appt 9 · Oued Zem</div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg></div><div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div></div>
+        <div class="services"><span class="tag">Signification</span><span class="tag">Exécution</span><span class="tag">Constats</span><span class="tag">Recouvrement</span><span class="tag">Consultation</span><span class="tag">Mise en demeure</span></div>
+      </div>
+    </div>
+
+    <!-- Row 2 Col 1-back -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div><div class="back-name">ECH-CHEHIBA M'BAREK</div><div class="back-title">Commissaire Judiciaire · مفوض قضائي</div></div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="">
+        </div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div class="ctext"><b>0666 08 14 01</b><span class="ar">متوفر الاثنين – السبت · 9h – 18h</span></div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div><div class="ctext">Angle Ruelle El Buhayra & Av. des Martyrs<br>3ème étage, Appt 9 · Oued Zem</div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg></div><div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div></div>
+        <div class="services"><span class="tag">Signification</span><span class="tag">Exécution</span><span class="tag">Constats</span><span class="tag">Recouvrement</span><span class="tag">Consultation</span><span class="tag">Mise en demeure</span></div>
+      </div>
+    </div>
+
+    <!-- Row 3 Col 2-back -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div><div class="back-name">ECH-CHEHIBA M'BAREK</div><div class="back-title">Commissaire Judiciaire · مفوض قضائي</div></div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="">
+        </div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div class="ctext"><b>0666 08 14 01</b><span class="ar">متوفر الاثنين – السبت · 9h – 18h</span></div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div><div class="ctext">Angle Ruelle El Buhayra & Av. des Martyrs<br>3ème étage, Appt 9 · Oued Zem</div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg></div><div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div></div>
+        <div class="services"><span class="tag">Signification</span><span class="tag">Exécution</span><span class="tag">Constats</span><span class="tag">Recouvrement</span><span class="tag">Consultation</span><span class="tag">Mise en demeure</span></div>
+      </div>
+    </div>
+
+    <!-- Row 3 Col 1-back -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div><div class="back-name">ECH-CHEHIBA M'BAREK</div><div class="back-title">Commissaire Judiciaire · مفوض قضائي</div></div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="">
+        </div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div class="ctext"><b>0666 08 14 01</b><span class="ar">متوفر الاثنين – السبت · 9h – 18h</span></div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div><div class="ctext">Angle Ruelle El Buhayra & Av. des Martyrs<br>3ème étage, Appt 9 · Oued Zem</div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg></div><div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div></div>
+        <div class="services"><span class="tag">Signification</span><span class="tag">Exécution</span><span class="tag">Constats</span><span class="tag">Recouvrement</span><span class="tag">Consultation</span><span class="tag">Mise en demeure</span></div>
+      </div>
+    </div>
+
+    <!-- Row 4 Col 2-back -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div><div class="back-name">ECH-CHEHIBA M'BAREK</div><div class="back-title">Commissaire Judiciaire · مفوض قضائي</div></div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="">
+        </div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div class="ctext"><b>0666 08 14 01</b><span class="ar">متوفر الاثنين – السبت · 9h – 18h</span></div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div><div class="ctext">Angle Ruelle El Buhayra & Av. des Martyrs<br>3ème étage, Appt 9 · Oued Zem</div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg></div><div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div></div>
+        <div class="services"><span class="tag">Signification</span><span class="tag">Exécution</span><span class="tag">Constats</span><span class="tag">Recouvrement</span><span class="tag">Consultation</span><span class="tag">Mise en demeure</span></div>
+      </div>
+    </div>
+
+    <!-- Row 4 Col 1-back -->
+    <div class="card-wrap">
+      <div class="card back">
+        <div class="back-header">
+          <div><div class="back-name">ECH-CHEHIBA M'BAREK</div><div class="back-title">Commissaire Judiciaire · مفوض قضائي</div></div>
+          <img class="back-logo-mj" src="../public/logo-ministere-justice.png" alt="">
+        </div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div class="ctext"><b>0666 08 14 01</b><span class="ar">متوفر الاثنين – السبت · 9h – 18h</span></div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div><div class="ctext">Angle Ruelle El Buhayra & Av. des Martyrs<br>3ème étage, Appt 9 · Oued Zem</div></div>
+        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 11H7v-2h4V7h2v6z"/></svg></div><div class="ctext">Lun – Sam &nbsp; 9h00 – 18h00</div></div>
+        <div class="services"><span class="tag">Signification</span><span class="tag">Exécution</span><span class="tag">Constats</span><span class="tag">Recouvrement</span><span class="tag">Consultation</span><span class="tag">Mise en demeure</span></div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</div><!-- /page 2 -->
+
+</body>
+</html>

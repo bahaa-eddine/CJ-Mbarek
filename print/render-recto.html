@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 321px; height: 204px;
+      overflow: hidden;
+      background: #0a0f1e;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .front {
+      width: 321px; height: 204px;
+      background-color: #0a0f1e !important;
+      background-image: linear-gradient(145deg, #0a0f1e 0%, #152044 100%) !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      padding: 17px 19px;
+      display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+      font-family: 'Inter', sans-serif;
+    }
+    .front::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #d4a853, #eac97f, #d4a853) !important;
+      -webkit-print-color-adjust: exact;
+    }
+    .deco {
+      position: absolute; right: -34px; top: -34px;
+      width: 106px; height: 106px; border-radius: 50%;
+      background: rgba(212,168,83,0.07);
+      border: 2px solid rgba(212,168,83,0.14);
+    }
+    .front-logos { display: flex; align-items: center; justify-content: space-between; }
+    .logo-mj {
+      width: 40px; height: 40px; background: white; border-radius: 6px;
+      padding: 2px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.5); flex-shrink: 0;
+    }
+    .logo-mj img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-perso img { width: 34px; height: 34px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.8; }
+    .front-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 4px 0 6px; }
+    .name-ar { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 28px; color: #ffffff; direction: rtl; line-height: 1; }
+    .name-fr { font-size: 10px; font-weight: 700; color: #eac97f; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 3px; }
+    .gold-bar { width: 60px; height: 2px; background: #d4a853; margin: 8px 0; }
+    .title-line { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 5px; }
+    .title-ar { font-family: 'Cairo', sans-serif; font-weight: 600; direction: rtl; }
+    .sep { color: #d4a853; font-size: 12px; }
+    .court { font-size: 8px; color: rgba(255,255,255,0.4); margin-top: 5px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="front">
+    <div class="deco"></div>
+    <div class="front-logos">
+      <div class="logo-mj"><img src="../public/logo-ministere-justice.png" alt=""></div>
+      <div class="logo-perso"><img src="../public/logo.png" alt=""></div>
+    </div>
+    <div class="front-main">
+      <div class="name-ar">امبارك الشهيبة</div>
+      <div class="name-fr">ECH-CHEHIBA M'BAREK</div>
+      <div class="gold-bar"></div>
+      <div class="title-line">
+        <span class="title-ar">مفوض قضائي</span>
+        <span class="sep">·</span>
+        <span>Commissaire Judiciaire</span>
+      </div>
+      <div class="court">Tribunal de Première Instance d'Oued Zem &nbsp;|&nbsp; المحكمة الابتدائية بوادي زم</div>
+    </div>
+  </div>
+</body>
+</html>
